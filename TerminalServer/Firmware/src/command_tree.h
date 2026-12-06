@@ -30,7 +30,6 @@ static const struct command show_sub[] = {
     {"PORT",            &show_port_characteristics,     CMD_TARGET,     show_port_sub,                      HELP_SHOW_PORT_CHARACTERISTICS},
     {"SERVER",          &show_server,                   0,              NULL,                               HELP_SHOW_SERVER},
     {"SESSIONS",        &show_sessions,                 CMD_TARGET,     NULL,                               HELP_SHOW_SESSIONS},
-    {"TASKS",           &show_tasks,                    0 ,             NULL,                               NULL},
     END_OF_LIST
 };
 
@@ -251,6 +250,7 @@ static const struct command initialize_sub[] = {
 
 static const struct command commands[] = {
     {"CONNECT",         NULL,                           0,              connect_sub,                        NULL},
+    {"DEBUGINFO",       &debug_info,                    0,              NULL,                               NULL},
     {"DEFINE",          NULL,                           0,              define_sub,                         NULL},
     {"DISCONNECT",      &disconnect_session,            CMD_SESSION,    NULL,                               HELP_DISCONNECT},
     {"HELP",            &help,                          0,              NULL,                               HELP_HELP},

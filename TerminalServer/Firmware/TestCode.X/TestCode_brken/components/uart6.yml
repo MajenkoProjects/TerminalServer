@@ -1,0 +1,122 @@
+configVersion: 1.0.0
+componentName: uart6
+coreVersion: 5.9.0
+device: PIC32MX795F512L
+library: []
+dependency:
+- dependencyPackage: class com.microchip.mcc.harmony.HarmonyModule
+  name: uart6
+  type: module
+  version: ''
+- dependencyPackage: ''
+  name: FreeRTOS-Kernel
+  type: package
+  version: V11.3.1
+- dependencyPackage: ''
+  name: bsp
+  type: package
+  version: v3.25.0
+- dependencyPackage: ''
+  name: core
+  type: package
+  version: v3.17.0
+- dependencyPackage: ''
+  name: csp
+  type: package
+  version: v3.26.0
+- dependencyPackage: ''
+  name: usb
+  type: package
+  version: v3.16.0
+customDataClassName: com.microchip.utils_mh3.utils.persistence.CustomModuleData
+data:
+  attachments: {}
+  elementPosition:
+    attributes:
+      id: __ROOTVIEW
+    children:
+    - children:
+      - attributes:
+          id: uart6
+          x: '231'
+          y: '493'
+        type: ElementPosition
+      type: ElementPositions
+    type: ComponentGraph
+  symbols:
+    BRG_VALUE:
+      attributes:
+        id: BRG_VALUE
+        label: BRG_VALUE
+      children:
+      - children:
+        - attributes:
+            id: uart6
+            value: '173'
+          type: Dynamic
+        type: Values
+      type: Integer
+    UART_BRGH:
+      attributes:
+        id: UART_BRGH
+        label: High Baud Rate Enable bit
+      children:
+      - children:
+        - attributes:
+            id: uart6
+            value: '0'
+          type: Dynamic
+        - attributes:
+            value: '0'
+          type: User
+        type: Values
+      type: KeyValueSet
+    UART_INTERRUPT_MODE_ENABLE:
+      attributes:
+        id: UART_INTERRUPT_MODE_ENABLE
+        label: Enable Interrrupts ?
+      children:
+      - children:
+        - attributes:
+            id: uart6
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    UART_OPERATING_MODE:
+      attributes:
+        id: UART_OPERATING_MODE
+        label: Operating Mode
+      children:
+      - children:
+        - attributes:
+            id: uart6
+            value: '2'
+          type: Dynamic
+        type: Values
+      type: KeyValueSet
+    UART_RING_BUFFER_MODE_ENABLE:
+      attributes:
+        id: UART_RING_BUFFER_MODE_ENABLE
+        label: Enable Ring Buffer ?
+      children:
+      - children:
+        - attributes:
+            id: uart6
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    UMODE_VALUE:
+      attributes:
+        id: UMODE_VALUE
+        label: UMODE_VALUE
+      children:
+      - children:
+        - attributes:
+            id: uart6
+            value: '8'
+          type: Dynamic
+        type: Values
+      type: Hex
+  userData: {}

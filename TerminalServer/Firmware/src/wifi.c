@@ -165,7 +165,7 @@ bool wifi_set_mac_ctl(SYS_MODULE_OBJ object, const TCPIP_MAC_MODULE_CTRL * init)
 
     DRV_SPI_TRANSFER_SETUP setup;
 
-    setup.baudRateInHz = WIFI_SPI_BITRATE;
+    setup.baudRateInHz = 10000000;
     setup.dataBits = DRV_SPI_DATA_BITS_8;
     setup.chipSelect = SYS_PORT_PIN_RD11;
     setup.clockPhase = DRV_SPI_CLOCK_PHASE_VALID_TRAILING_EDGE;

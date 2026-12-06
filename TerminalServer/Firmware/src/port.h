@@ -142,6 +142,7 @@ struct port {
     void (*fn_flush)(struct port *);
     void (*fn_yield)(struct port *);
     error_t (*fn_status)(struct port *, struct port *);
+    void (*on_break)(struct port *);
 };
 
 
@@ -151,6 +152,7 @@ struct port_access_functions {
     void (*show_info)(struct port *, struct port *);
     bool (*mount)(const char *filename, struct port *port, int unit);
     bool (*dismount)(struct port *port, int unit);
+    uint8_t units;
 };
 
 

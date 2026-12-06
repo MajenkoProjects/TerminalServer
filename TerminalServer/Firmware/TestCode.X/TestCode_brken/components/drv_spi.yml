@@ -1,0 +1,67 @@
+configVersion: 1.0.0
+componentName: drv_spi
+coreVersion: 5.9.0
+device: PIC32MX795F512L
+library: []
+dependency:
+- dependencyPackage: class com.microchip.mcc.harmony.HarmonyModule
+  name: drv_spi
+  type: module
+  version: ''
+- dependencyPackage: ''
+  name: FreeRTOS-Kernel
+  type: package
+  version: V11.3.1
+- dependencyPackage: ''
+  name: bsp
+  type: package
+  version: v3.25.0
+- dependencyPackage: ''
+  name: core
+  type: package
+  version: v3.17.0
+- dependencyPackage: ''
+  name: csp
+  type: package
+  version: v3.26.0
+- dependencyPackage: ''
+  name: usb
+  type: package
+  version: v3.16.0
+customDataClassName: com.microchip.utils_mh3.utils.persistence.CustomModuleData
+data:
+  attachments: {}
+  elementPosition:
+    attributes:
+      id: __ROOTVIEW
+    children:
+    - children:
+      - attributes:
+          id: drv_spi
+          x: '955'
+          y: '561'
+        type: ElementPosition
+      type: ElementPositions
+    type: ComponentGraph
+  symbols:
+    DRV_SPI_COMMON_MODE:
+      attributes:
+        id: DRV_SPI_COMMON_MODE
+        label: Driver Mode
+      children:
+      - children:
+        - attributes:
+            id: readOnly
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            id: drv_spi
+            value: Asynchronous
+          type: Dynamic
+        type: Values
+      type: Combo
+  userData: {}

@@ -1,4 +1,4 @@
-    /*******************************************************************************
+/*******************************************************************************
   File Transfer Protocol (FTP) Server
 
   Summary:
@@ -261,6 +261,7 @@ static bool TCPIP_FTP_MakeDirectory(TCPIP_FTP_DCPT* pFTPDcpt)
     fsRes = (pFTPDcpt->ftp_shell_obj->dirMake)(pFTPDcpt->ftp_shell_obj, pFTPDcpt->ftp_argv[1]);
     if(fsRes != SYS_FS_RES_SUCCESS)
     {// No such directory
+     DBG("x1\r\n");
         pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
         return true;
     }
@@ -804,6 +805,7 @@ static bool TCPIP_FTP_CmdsExecute(TCPIP_FTP_CMD cmd, TCPIP_FTP_DCPT* pFTPDcpt)
             shellRes = (pFTPDcpt->ftp_shell_obj->cwdGet)(pFTPDcpt->ftp_shell_obj,cwd,SYS_FS_FILE_NAME_LEN);
             if(shellRes != SYS_FS_SHELL_RES_OK)
             {
+     DBG("x2\r\n");
                 pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                 break;
             }
@@ -828,12 +830,14 @@ static bool TCPIP_FTP_CmdsExecute(TCPIP_FTP_CMD cmd, TCPIP_FTP_DCPT* pFTPDcpt)
             fsWrapperRes = (pFTPDcpt->ftp_shell_obj->cwdSet)(pFTPDcpt->ftp_shell_obj, pFTPDcpt->ftp_argv[1]);
             if(fsWrapperRes != SYS_FS_SHELL_RES_OK)
             {
+     DBG("x3\r\n");
                 pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                 break;
             }
             fsWrapperRes = (pFTPDcpt->ftp_shell_obj->cwdGet)(pFTPDcpt->ftp_shell_obj,cwd,SYS_FS_FILE_NAME_LEN);
             if(fsWrapperRes != SYS_FS_SHELL_RES_OK)
             {
+     DBG("x4\r\n");
                 pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                 break;
             }
@@ -882,6 +886,7 @@ static bool TCPIP_FTP_CmdsExecute(TCPIP_FTP_CMD cmd, TCPIP_FTP_DCPT* pFTPDcpt)
                 fp = (pFTPDcpt->ftp_shell_obj->fileOpen)(pFTPDcpt->ftp_shell_obj, pFTPDcpt->ftp_argv[1],SYS_FS_FILE_OPEN_READ);
                 if(fp == SYS_FS_HANDLE_INVALID)
                 {// File not found, so abort
+     DBG("x5\r\n");
                     pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                     break;
                 }
@@ -894,6 +899,7 @@ static bool TCPIP_FTP_CmdsExecute(TCPIP_FTP_CMD cmd, TCPIP_FTP_DCPT* pFTPDcpt)
             fp = (pFTPDcpt->ftp_shell_obj->fileOpen)(pFTPDcpt->ftp_shell_obj, pFTPDcpt->ftp_argv[1],SYS_FS_FILE_OPEN_READ);
             if(fp == SYS_FS_HANDLE_INVALID)
             {// File not found, so abort
+     DBG("x6\r\n");
                 pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                 break;
             }
@@ -1079,6 +1085,7 @@ static bool TCPIP_FTP_CmdsExecute(TCPIP_FTP_CMD cmd, TCPIP_FTP_DCPT* pFTPDcpt)
                 }
                 else
                 {
+     DBG("x7\r\n");
                     pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                 }
             }
@@ -1285,6 +1292,7 @@ static bool TCPIP_FTP_FilePut(TCPIP_FTP_DCPT* pFTPDcpt)
                 fp = (pFTPDcpt->ftp_shell_obj->fileOpen)(pFTPDcpt->ftp_shell_obj, pFTPDcpt->ftp_argv[1], SYS_FS_FILE_OPEN_WRITE);
                 if(fp == SYS_FS_HANDLE_INVALID)
                 {// File not found, so abort
+     DBG("x8\r\n");
                     pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                     F_FTP_ReleaseDataSocket(pFTPDcpt);
                     return false;;
@@ -1459,6 +1467,7 @@ static bool TCPIP_FTP_CmdList(TCPIP_FTP_DCPT* pFTPDcpt)
             fp = (pFTPDcpt->ftp_shell_obj->dirOpen)(pFTPDcpt->ftp_shell_obj,".");
             if (fp == SYS_FS_HANDLE_INVALID)
             {   // File not found, so abort
+     DBG("x9\r\n");
                 pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                 F_FTP_ReleaseDataSocket(pFTPDcpt);                    
                 cmdRes = true;
@@ -1530,6 +1539,7 @@ static bool TCPIP_FTP_CmdList(TCPIP_FTP_DCPT* pFTPDcpt)
                 {
                     (void)pFTPDcpt->ftp_shell_obj->dirClose(pFTPDcpt->ftp_shell_obj,fp);
                     pFTPDcpt->fileDescr = SYS_FS_HANDLE_INVALID;
+     DBG("x10\r\n");
                     pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                     F_FTP_ReleaseDataSocket(pFTPDcpt);                    
                     while(DirectoryFileList.list.nNodes > 0U)
@@ -1571,6 +1581,7 @@ static bool TCPIP_FTP_CmdList(TCPIP_FTP_DCPT* pFTPDcpt)
                     {
                         (void)pFTPDcpt->ftp_shell_obj->dirClose(pFTPDcpt->ftp_shell_obj,fp);
                         pFTPDcpt->fileDescr = SYS_FS_HANDLE_INVALID;
+     DBG("x11\r\n");
                         pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                         F_FTP_ReleaseDataSocket(pFTPDcpt);                    
                         if(DirectoryFileList.list.nNodes > 0U)
@@ -2073,6 +2084,7 @@ static bool TCPIP_FTP_LSCmd(TCPIP_FTP_DCPT* pFTPDcpt)
                 { // argument two will be the file name
                     if(strlen(pFTPDcpt->ftp_argv[2]) > SYS_FS_FILE_NAME_LEN)
                     {// File not found, so abort
+     DBG("x12\r\n");
                         pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                         F_FTP_ReleaseDataSocket(pFTPDcpt);  
                         cmdWithArg = false;
@@ -2084,6 +2096,7 @@ static bool TCPIP_FTP_LSCmd(TCPIP_FTP_DCPT* pFTPDcpt)
                 { // argument first will be the file name
                     if(strlen(pFTPDcpt->ftp_argv[1]) > SYS_FS_FILE_NAME_LEN)
                     {// File not found, so abort
+     DBG("x13\r\n");
                         pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                         F_FTP_ReleaseDataSocket(pFTPDcpt);  
                         cmdWithArg = false;
@@ -2110,6 +2123,7 @@ static bool TCPIP_FTP_LSCmd(TCPIP_FTP_DCPT* pFTPDcpt)
                 }
                 else
                 {
+     DBG("x14\r\n");
                     pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                     F_FTP_ReleaseDataSocket(pFTPDcpt);  
                     cmdWithArg = false;
@@ -2132,6 +2146,7 @@ static bool TCPIP_FTP_LSCmd(TCPIP_FTP_DCPT* pFTPDcpt)
                 }
                 else
                 {
+     DBG("x15\r\n");
                     pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                     F_FTP_ReleaseDataSocket(pFTPDcpt);  
                     cmdWithArg = false;
@@ -2252,6 +2267,7 @@ static bool TCPIP_FTP_LSCmd(TCPIP_FTP_DCPT* pFTPDcpt)
             }
             if (fp == SYS_FS_HANDLE_INVALID)
             {// File not found, so abort
+     DBG("x16\r\n");
                 pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                 F_FTP_ReleaseDataSocket(pFTPDcpt);  
                 cmdWithArg = false;
@@ -2325,6 +2341,7 @@ static bool TCPIP_FTP_LSCmd(TCPIP_FTP_DCPT* pFTPDcpt)
                 {
                     (void)pFTPDcpt->ftp_shell_obj->dirClose(pFTPDcpt->ftp_shell_obj,fp);
                     pFTPDcpt->fileDescr = SYS_FS_HANDLE_INVALID;
+     DBG("x17\r\n");
                     pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                     F_FTP_ReleaseDataSocket(pFTPDcpt);  
                     while(DirectoryFileList.list.nNodes > 0U)
@@ -2366,6 +2383,7 @@ static bool TCPIP_FTP_LSCmd(TCPIP_FTP_DCPT* pFTPDcpt)
                     {
                         (void)pFTPDcpt->ftp_shell_obj->dirClose(pFTPDcpt->ftp_shell_obj,fp);
                         pFTPDcpt->fileDescr = SYS_FS_HANDLE_INVALID;
+     DBG("x18\r\n");
                         pFTPDcpt->ftpResponse = (uint8_t)TCPIP_FTP_RESP_NO_FILE_NO_ACTION;
                         F_FTP_ReleaseDataSocket(pFTPDcpt);  
                         if(DirectoryFileList.list.nNodes > 0U)

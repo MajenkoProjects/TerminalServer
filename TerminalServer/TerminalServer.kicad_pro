@@ -40,8 +40,8 @@
         "other_text_upright": false,
         "pads": {
           "drill": 0.0,
-          "height": 2.4892,
-          "width": 0.9398
+          "height": 1.8,
+          "width": 1.15
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -64,7 +64,7 @@
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 1,
-          "remove_islands": 0,
+          "remove_islands": 1,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
         }
@@ -124,7 +124,7 @@
         "silk_over_copper": "warning",
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
-        "solder_mask_bridge": "error",
+        "solder_mask_bridge": "ignore",
         "starved_thermal": "error",
         "text_height": "warning",
         "text_on_edge_cuts": "error",
@@ -178,6 +178,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -189,6 +190,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -200,6 +202,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -492,6 +495,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -554,8 +558,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
         "netclass": "Power",
@@ -699,17 +703,80 @@
     "top_level_sheets": [
       {
         "filename": "TerminalServer.kicad_sch",
-        "name": "TerminalServer",
+        "name": "Power",
         "uuid": "9a0cdbf2-fa1a-49b2-bde3-abeebf0387a4"
+      },
+      {
+        "filename": "leds.kicad_sch",
+        "name": "LEDs",
+        "uuid": "36f4a964-70d0-44eb-8953-92192598e161"
+      },
+      {
+        "filename": "esp32.kicad_sch",
+        "name": "ESP32",
+        "uuid": "329e1445-8784-485e-9a53-d4902b25a225"
+      },
+      {
+        "filename": "ethernet.kicad_sch",
+        "name": "Ethernet",
+        "uuid": "bac1eadc-bdb9-4315-95a4-8340098328df"
+      },
+      {
+        "filename": "sdcard.kicad_sch",
+        "name": "SDCard",
+        "uuid": "d9eeece1-c296-4042-892d-0df0e9ec8b79"
+      },
+      {
+        "filename": "cpu.kicad_sch",
+        "name": "CPU",
+        "uuid": "5c368a6c-b352-418d-8043-907efe9244a5"
+      },
+      {
+        "filename": "eeprom.kicad_sch",
+        "name": "EEPROM",
+        "uuid": "a7feef7a-afa8-4cab-b887-f55a24f8353b"
+      },
+      {
+        "filename": "uart.kicad_sch",
+        "name": "UART",
+        "uuid": "f67eb736-de13-46e1-88a6-454736ae07a0"
       }
     ],
-    "used_designators": "#PWR111,R35-36",
+    "used_designators": "#PWR1-8,#PWR11-26,#PWR43-45,#PWR49-53,#PWR59-63,#PWR69,#PWR74-137,C1-37,C49,C54-66,D3-5,IC1,J1-7,J9-14,L1-3,R1,R16-44,RN1-5,SW1,TP1-9,U1-8,U10-14,Y1-2",
     "variants": []
   },
   "sheets": [
     [
       "9a0cdbf2-fa1a-49b2-bde3-abeebf0387a4",
-      "TerminalServer"
+      "Power"
+    ],
+    [
+      "36f4a964-70d0-44eb-8953-92192598e161",
+      "LEDs"
+    ],
+    [
+      "329e1445-8784-485e-9a53-d4902b25a225",
+      "ESP32"
+    ],
+    [
+      "bac1eadc-bdb9-4315-95a4-8340098328df",
+      "Ethernet"
+    ],
+    [
+      "d9eeece1-c296-4042-892d-0df0e9ec8b79",
+      "SDCard"
+    ],
+    [
+      "5c368a6c-b352-418d-8043-907efe9244a5",
+      "CPU"
+    ],
+    [
+      "a7feef7a-afa8-4cab-b887-f55a24f8353b",
+      "EEPROM"
+    ],
+    [
+      "f67eb736-de13-46e1-88a6-454736ae07a0",
+      "UART"
     ]
   ],
   "text_variables": {},

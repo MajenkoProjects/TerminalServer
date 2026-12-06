@@ -1,4 +1,5 @@
 #include "tcp_in.h"
+#include "util.h"
 
 struct tcp_in_socket sockets[] = {
     { .port_no = 3001, .target_port_no = 1, .state = TCP_IN_CLOSED },

@@ -16,4 +16,8 @@ extern bool validate_netmask(char *ip);
 extern int fancy_read(struct port *port, char c, uint16_t *buf, int len);
 extern int safe_strlen(const char *c, const char *file, int line);
 
+//extern void *malloc(size_t);
+//extern void free(void *);
+//extern void *calloc(size_t n, size_t size);
+//extern size_t allocated_size();
 #endif

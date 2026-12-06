@@ -117,7 +117,7 @@ data:
         type: Attributes
       - children:
         - attributes:
-            value: '128'
+            value: '8'
           type: User
         type: Values
       type: Integer
@@ -136,7 +136,7 @@ data:
         type: Attributes
       - children:
         - attributes:
-            value: '64'
+            value: '8'
           type: User
         type: Values
       type: Integer

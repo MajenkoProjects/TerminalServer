@@ -70,17 +70,46 @@ COMMAND(tapes_mount) {
     
     port_printf(port, "Mounting %s on %s unit %d\r\n", filename, tp->name, unit);
     
-    int tapeno = tp->access - ACCESS_TU58;
-    
-    if (tapeno >= NUM_TAPES) {
-        return ERR_UNKNOWN;
-    }
-    
-    
-    if (tapes[tapeno].mount) {
-        if (tapes[tapeno].mount(filename, tp, unit) == false) {
+    if (port_access_functions[tp->access].mount) {
+        if (port_access_functions[tp->access].mount(filename, tp, unit) == false) {
             return ERR_MOUNTFAIL;
         }
     }
     return ERR_OK;
+
+}
+
+void tapes_dismount_all() {
+    for (struct port *port = ports; port; port = port->next) {
+        if (port_access_functions[port->access].dismount) {
+            for (int unit = 0; unit < port_access_functions[port->access].units; unit++) {
+                port_access_functions[port->access].dismount(port, unit);
+            }
+        }
+    }
+}
+
+void tapes_mount_all() {
+    char tmp[128];
+    char *ptr = NULL;
+    SYS_FS_HANDLE automount = SYS_FS_FileOpen("automount.txt", SYS_FS_FILE_OPEN_READ);
+    if (automount == SYS_FS_HANDLE_INVALID) {
+        return;
+    }
+    while (SYS_FS_FileStringGet(automount, tmp, 128) == SYS_FS_RES_SUCCESS) {
+        char *key = strtok_r(tmp, "=\n", &ptr);
+        char *val = strtok_r(NULL, "\n", &ptr);
+        if (val != NULL) {
+            char *portno = strtok_r(key, ".", &ptr);
+            char *unitno = strtok_r(NULL, ".", &ptr);
+            struct port *port = get_port_by_number(strtoul(portno, NULL, 10));
+            uint32_t unit = strtoul(unitno, NULL, 10);
+            if (port) {
+                if (port_access_functions[port->access].mount) {
+                    port_access_functions[port->access].mount(val, port, unit);
+                }
+            }
+        }
+    }
+    SYS_FS_FileClose(automount);
 }

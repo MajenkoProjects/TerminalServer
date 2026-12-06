@@ -32,12 +32,6 @@ data:
       attributes:
         id: TCPIP_RTOS_TASK_STACK_SIZE
         label: Stack Size (in bytes)
-      children:
-      - children:
-        - attributes:
-            value: '4096'
-          type: User
-        type: Values
       type: Integer
     TCPIP_STACK_DRAM_SIZE:
       attributes:
@@ -80,7 +74,7 @@ data:
       - children:
         - attributes:
             id: tcpipStack
-            value: '39'
+            value: '22'
           type: Dynamic
         type: Values
       type: Integer
@@ -190,4 +184,37 @@ data:
           type: User
         type: Values
       type: Integer
+    TCPIP_STACK_MALLOC_FUNC:
+      attributes:
+        id: TCPIP_STACK_MALLOC_FUNC
+        label: Stack allocation function, malloc style
+      children:
+      - children:
+        - attributes:
+            value: malloc
+          type: User
+        type: Values
+      type: String
+    TCPIP_STACK_FREE_FUNC:
+      attributes:
+        id: TCPIP_STACK_FREE_FUNC
+        label: Stack deallocation function, free style
+      children:
+      - children:
+        - attributes:
+            value: free
+          type: User
+        type: Values
+      type: String
+    TCPIP_STACK_CALLOC_FUNC:
+      attributes:
+        id: TCPIP_STACK_CALLOC_FUNC
+        label: Stack allocation function, calloc style
+      children:
+      - children:
+        - attributes:
+            value: calloc
+          type: User
+        type: Values
+      type: String
   userData: {}

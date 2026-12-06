@@ -4,20 +4,28 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/port.c</file>
-            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/config/default/library/tcpip/src/tcpip_manager.c</file>
-            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/tu58.h</file>
             <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/tapes.h</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/tu58.h</file>
             <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/wifi.c</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/util.h</file>
             <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/tapes.c</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/config/default/system/fs/src/sys_fs.c</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/config/default/system/fs/src/sys_fs_media_manager.c</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/network_config.h</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/tcp_in.c</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/config/default/system/fs/sys_fs.h</file>
             <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/app.c</file>
-            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/errors.c</file>
-            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/mdns.c</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/app.h</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/uart.c</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/config/default/initialization.c</file>
             <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/config/default/osal/osal_freertos.c</file>
             <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/command.c</file>
             <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/tu58.c</file>
-            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/errors.h</file>
-            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/command_tree.h</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/telnet_in.c</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/config/default/configuration.h</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/util.c</file>
             <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/port.h</file>
+            <file>file:/home/matt/git/TerminalServer/TerminalServer/Firmware/src/command_tree.h</file>
         </group>
     </open-files>
 </project-private>

@@ -1,0 +1,137 @@
+configVersion: 1.0.0
+componentName: drv_sdspi_0
+coreVersion: 5.9.0
+device: PIC32MX795F512L
+library: []
+dependency:
+- dependencyPackage: class com.microchip.mcc.harmony.HarmonyModule
+  name: drv_sdspi_0
+  type: module
+  version: ''
+- dependencyPackage: ''
+  name: FreeRTOS-Kernel
+  type: package
+  version: V11.3.1
+- dependencyPackage: ''
+  name: bsp
+  type: package
+  version: v3.25.0
+- dependencyPackage: ''
+  name: core
+  type: package
+  version: v3.17.0
+- dependencyPackage: ''
+  name: csp
+  type: package
+  version: v3.26.0
+- dependencyPackage: ''
+  name: usb
+  type: package
+  version: v3.16.0
+customDataClassName: com.microchip.utils_mh3.utils.persistence.CustomModuleData
+data:
+  attachments:
+    children:
+    - children:
+      - attributes:
+          id: drv_sdspi_DRV_SPI_dependency
+        children:
+        - children:
+          - attributes:
+              id: targetComponentID
+            children:
+            - type: Value
+              value: drv_spi_0
+            type: String
+          - attributes:
+              id: targetAttachmentID
+            children:
+            - type: Value
+              value: drv_spi
+            type: String
+          type: Attributes
+        type: DirectDependency
+      type: Attachments
+    type: drv_sdspi_0
+  elementPosition: {}
+  symbols:
+    DRV_SDSPI_CHIP_SELECT_PIN:
+      attributes:
+        id: DRV_SDSPI_CHIP_SELECT_PIN
+        label: Chip Select Pin
+      children:
+      - children:
+        - attributes:
+            value: '27'
+          type: User
+        type: Values
+      type: KeyValueSet
+    DRV_SDSPI_FS_ENABLE:
+      attributes:
+        id: DRV_SDSPI_FS_ENABLE
+        label: File system for SDSPI Driver Enabled
+      children:
+      - children:
+        - attributes:
+            id: drv_sdspi_0
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    DRV_SDSPI_INTERFACE_TYPE:
+      attributes:
+        id: DRV_SDSPI_INTERFACE_TYPE
+        label: SDSPI Interface Type
+      children:
+      - children:
+        - attributes:
+            id: drv_sdspi_0
+            value: SPI_DRV
+          type: Dynamic
+        type: Values
+      type: String
+    DRV_SDSPI_RX_DMA_CHANNEL:
+      attributes:
+        id: DRV_SDSPI_RX_DMA_CHANNEL
+        label: DMA Channel For Receive
+      children:
+      - children:
+        - attributes:
+            id: drv_sdspi_0
+            value: '-1'
+          type: Dynamic
+        type: Values
+      type: Integer
+    DRV_SDSPI_SPI_DRIVER_INSTANCE:
+      attributes:
+        id: DRV_SDSPI_SPI_DRIVER_INSTANCE
+        label: SPI Driver Instance Used
+      children:
+      - children:
+        - attributes:
+            id: visible
+          children:
+          - type: Value
+            value: 'true'
+          type: Boolean
+        type: Attributes
+      - children:
+        - attributes:
+            id: drv_sdspi_0
+            value: '0'
+          type: Dynamic
+        type: Values
+      type: String
+    DRV_SDSPI_TX_DMA_CHANNEL:
+      attributes:
+        id: DRV_SDSPI_TX_DMA_CHANNEL
+        label: DMA Channel For Transmit
+      children:
+      - children:
+        - attributes:
+            id: drv_sdspi_0
+            value: '-1'
+          type: Dynamic
+        type: Values
+      type: Integer
+  userData: {}

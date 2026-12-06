@@ -41,22 +41,26 @@ const char *breakmode_names[] = {
 const struct port_access_functions port_access_functions[] = {
     {   // LOCAL
         .process = &command_process,
-        .init = NULL
+        .init = NULL,
+        .units = 0
     },
     {   // REMOTE
         .process = NULL,
-        .init = NULL
+        .init = NULL,
+        .units = 0
     },
     {   // MODEM
         .init = &modem_init,
-        .process = &modem_process
+        .process = &modem_process,
+        .units = 0
     },
     {   // TU58
         .init = &tu58_init,   
         .process = &tu58_process,   
         .mount = &tu58_mount,   
         .dismount = &tu58_dismount,
-        .show_info = &tu58_show_info
+        .show_info = &tu58_show_info,
+        .units = 2
     },
 };
 

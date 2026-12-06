@@ -3,7 +3,7 @@
 #include "telnet_in.h"
 #include "port.h"
 #include "session.h"
-
+#include "util.h"
 #include "telopt.h"
 
 //#define NUM_SOCKETS 6

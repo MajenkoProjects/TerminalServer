@@ -52,6 +52,12 @@ data:
       attributes:
         id: TCPIP_FTPS_TASK_TICK_RATE
         label: FTP Server Task Rate (in msec)
+      children:
+      - children:
+        - attributes:
+            value: '1'
+          type: User
+        type: Values
       type: Integer
     TCPIP_FTP_DATA_SKT_RX_BUFF_SIZE:
       attributes:

@@ -9,6 +9,8 @@ struct tape_functions {
     bool (*dismount)(struct port *port, int unit);
 };
 
+extern void tapes_mount_all();
+extern void tapes_dismount_all();
 extern COMMAND(tapes_mount);
 
 #endif

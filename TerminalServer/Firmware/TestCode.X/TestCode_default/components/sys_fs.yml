@@ -68,7 +68,7 @@ data:
         type: Attributes
       - children:
         - attributes:
-            value: '4'
+            value: '1'
           type: User
         type: Values
       type: Integer
@@ -76,6 +76,12 @@ data:
       attributes:
         id: SYS_FS_CWD_STRING_LEN
         label: Current working directory scratch buffer length in bytes
+      children:
+      - children:
+        - attributes:
+            value: '512'
+          type: User
+        type: Values
       type: Integer
     SYS_FS_FAT:
       attributes:
@@ -432,6 +438,12 @@ data:
       attributes:
         id: SYS_FS_MEDIA_MANAGER_BUFFER_SIZE
         label: Size Of Media Manager Buffer
+      children:
+      - children:
+        - attributes:
+            value: '1024'
+          type: User
+        type: Values
       type: Integer
     SYS_FS_MEDIA_MAX_BLOCK_SIZE:
       attributes:
@@ -561,12 +573,9 @@ data:
       children:
       - children:
         - attributes:
-            id: visible
-          children:
-          - type: Value
-            value: 'true'
-          type: Boolean
-        type: Attributes
+            value: '5'
+          type: User
+        type: Values
       type: Integer
     SYS_FS_RTOS_STACK_SIZE:
       attributes:

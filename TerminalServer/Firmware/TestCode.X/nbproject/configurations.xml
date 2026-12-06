@@ -533,6 +533,7 @@
             <logicalFolder name="components" displayName="components" projectFiles="true">
               <itemPath>TestCode_default/components/Network/components/tcpipIPv4.yml</itemPath>
               <itemPath>TestCode_default/components/Network/components/tcpipDns.yml</itemPath>
+              <itemPath>TestCode_default/components/Network/components/tcpipFtps.yml</itemPath>
               <itemPath>TestCode_default/components/Network/components/tcpipDhcp.yml</itemPath>
               <itemPath>TestCode_default/components/Network/components/tcpipStack.yml</itemPath>
               <itemPath>TestCode_default/components/Network/components/tcpipIcmp.yml</itemPath>
@@ -567,7 +568,6 @@
           <itemPath>TestCode_default/components/i2c2.yml</itemPath>
           <itemPath>TestCode_default/components/usb_device_cdc_2.yml</itemPath>
           <itemPath>TestCode_default/components/core.yml</itemPath>
-          <itemPath>TestCode_default/components/tcpipFtps.yml</itemPath>
           <itemPath>TestCode_default/components/sys_fs.yml</itemPath>
           <itemPath>TestCode_default/components/drv_sdspi.yml</itemPath>
           <itemPath>TestCode_default/components/sys_time.yml</itemPath>
@@ -1013,7 +1013,7 @@
         <property key="generate-16-bit-code" value="false"/>
         <property key="generate-cross-reference-file" value="false"/>
         <property key="generate-micro-compressed-code" value="false"/>
-        <property key="heap-size" value="90000"/>
+        <property key="heap-size" value="96000"/>
         <property key="input-libraries" value=""/>
         <property key="kseg-length" value=""/>
         <property key="kseg-origin" value=""/>

@@ -27,5 +27,16 @@ data:
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph
-  symbols: {}
+  symbols:
+    TCPIP_IPV4_ARP_QUEUE_SLOTS:
+      attributes:
+        id: TCPIP_IPV4_ARP_QUEUE_SLOTS
+        label: Number of ARP Requests IPv4 can queue
+      children:
+      - children:
+        - attributes:
+            value: '5'
+          type: User
+        type: Values
+      type: Integer
   userData: {}

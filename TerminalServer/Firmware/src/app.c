@@ -21,6 +21,7 @@
 #include "mdns.h"
 #include "wifi.h"
 #include "modem.h"
+#include "tapes.h"
 #include "tu58.h"
 
 
@@ -125,8 +126,26 @@ void yield() {
     }
 }
 
+enum tape_operation {
+    TAPE_NONE,
+    TAPE_MOUNT,
+    TAPE_DISMOUNT,
+};
 
+volatile enum tape_operation tape_operation = TAPE_NONE;
 
+void fs_event_handler(SYS_FS_EVENT event, void* eventData, uintptr_t context) {
+    switch (event) {
+        case SYS_FS_EVENT_MOUNT:
+            tape_operation = TAPE_MOUNT;            
+            break;
+        case SYS_FS_EVENT_UNMOUNT:
+            tape_operation = TAPE_DISMOUNT;
+            break;
+        default:
+            break;
+    }
+}
 
 void APP_Tasks ( void ) {    
     static uint32_t reset_ts = 0;
@@ -228,6 +247,9 @@ void APP_Tasks ( void ) {
         SYS_RESET_SoftwareReset();
     }
     
+    
+    SYS_FS_EventHandlerSet(fs_event_handler, 0);
+    
     switch ( state ) {
         case APP_STATE_BOOT:   
             if (modules[modno].fn_boot) modules[modno].fn_boot();
@@ -259,13 +281,31 @@ void APP_Tasks ( void ) {
             }
             port = port->next;            
             if (!port) {
-                state = APP_STATE_SERVICE_TASKS;
+                state = APP_STATE_MOUNT_TAPES;
                 port = ports;
                 break;
             }
             break;
+        case APP_STATE_MOUNT_TAPES:
+            tapes_mount_all();
+            state = APP_STATE_SERVICE_TASKS;
+            break;
             
         case APP_STATE_SERVICE_TASKS: 
+            
+            switch (tape_operation) {
+                case TAPE_MOUNT:
+                    tapes_mount_all();
+                    tape_operation = TAPE_NONE;
+                    break;
+                case TAPE_DISMOUNT:
+                    tapes_dismount_all();
+                    tape_operation = TAPE_NONE;
+                    break;
+                case TAPE_NONE:
+                    break;
+            }
+            
 
             switch (port->mode) {
                 // A port is sitting doing nothing. If it's a serial port

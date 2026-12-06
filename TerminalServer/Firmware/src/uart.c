@@ -301,12 +301,16 @@ void uart_task() {
                 
 
         if (err == UART_ERROR_FRAMING) { // Break
-            if (port->breakmode == BREAK_LOCAL) {
-                port_printf(port, "+++ BREAK +++\r\n");
-                port->mode = MODE_LOCAL;
-            } else if (port->breakmode == BREAK_REMOTE) {
-                if (port->active_session) {
-                    port->active_session->target->send_break = true;
+            if (port->on_break) {
+                port->on_break(port);
+            } else {
+                if (port->breakmode == BREAK_LOCAL) {
+                    port_printf(port, "+++ BREAK +++\r\n");
+                    port->mode = MODE_LOCAL;
+                } else if (port->breakmode == BREAK_REMOTE) {
+                    if (port->active_session) {
+                        port->active_session->target->send_break = true;
+                    }
                 }
             }
         }

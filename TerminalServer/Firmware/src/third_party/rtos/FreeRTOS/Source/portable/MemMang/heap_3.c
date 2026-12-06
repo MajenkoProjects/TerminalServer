@@ -47,6 +47,7 @@
 
 #include "FreeRTOS.h"
 #include "task.h"
+#include "util.h"
 
 #undef MPU_WRAPPERS_INCLUDED_FROM_API_FILE
 

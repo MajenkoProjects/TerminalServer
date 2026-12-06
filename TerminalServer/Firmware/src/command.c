@@ -18,23 +18,9 @@
 #include "tapes.h"
 #include "mdns.h"
 
-COMMAND(show_tasks) {
-
-    uint32_t num_tasks = uxTaskGetNumberOfTasks();
-    port_printf(port, "%d tasks:\r\n", num_tasks);
-    TaskStatus_t *status = alloca(sizeof(TaskStatus_t) * num_tasks);
-    uxTaskGetSystemState(status, num_tasks, NULL);
-    for (int i = 0; i < num_tasks; i++) {
-        port_printf(port, "%-15s %s %u\r\n",
-                status[i].pcTaskName,
-                status[i].eCurrentState == eRunning ? "R" : 
-                    status[i].eCurrentState == eReady ? "P" :
-                        status[i].eCurrentState == eBlocked ? "B" :
-                            status[i].eCurrentState == eSuspended ? "S" : "I",
-                status[i].ulRunTimeCounter
-                );
-    }
-    
+COMMAND(debug_info) {
+    DBG("Size of port structure: %d\r\n", sizeof(struct port));
+//    DBG("Allocated memory: %u\r\n", allocated_size());
     return ERR_OK;
 }
 

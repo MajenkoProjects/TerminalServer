@@ -298,3 +298,39 @@ int safe_strlen(const char *c, const char *file, int line) {
     }    
     return strlen(c);    
 }
+
+
+//static uint32_t malloc_size = 0;
+//
+//void *malloc(size_t s) {
+//    size_t *v = malloc(sizeof(size_t) + s);
+//    if (!v) {
+//        DBG("MALLOC failed for %d bytes\r\n", s);
+//        return NULL;
+//    }
+//    *v = s;
+//    malloc_size += s;
+//    return &v[1];
+//}
+//
+//void free(void *v) {
+//    size_t *c = (size_t *)v;
+//    malloc_size -= c[-1];
+//    free(&c[-1]);
+//}
+//
+//void *calloc(size_t n, size_t size) {
+//    size_t s = n * size;
+//    size_t *v = malloc(sizeof(size_t) + s);
+//    if (!v) {
+//        DBG("CALLOC failed for %d bytes\r\n", s);
+//        return NULL;
+//    }
+//    *v = s;
+//    malloc_size += s;
+//    return &v[1];    
+//}
+
+//size_t allocated_size() {
+//    return malloc_size;
+//}

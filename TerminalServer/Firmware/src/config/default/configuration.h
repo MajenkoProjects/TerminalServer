@@ -95,14 +95,14 @@ extern "C" {
 #define SYS_FS_VOLUME_NUMBER              (1U)
 
 #define SYS_FS_AUTOMOUNT_ENABLE           true
-#define SYS_FS_CLIENT_NUMBER              4U
+#define SYS_FS_CLIENT_NUMBER              1U
 #define SYS_FS_MAX_FILES                  (6U)
 #define SYS_FS_MAX_FILE_SYSTEM_TYPE       (1U)
 #define SYS_FS_MEDIA_MAX_BLOCK_SIZE       (512U)
-#define SYS_FS_MEDIA_MANAGER_BUFFER_SIZE  (2048U)
+#define SYS_FS_MEDIA_MANAGER_BUFFER_SIZE  (1024U)
 #define SYS_FS_USE_LFN                    (1)
 #define SYS_FS_FILE_NAME_LEN              (255U)
-#define SYS_FS_CWD_STRING_LEN             (1024)
+#define SYS_FS_CWD_STRING_LEN             (512)
 
 /* File System RTOS Configurations*/
 #define SYS_FS_STACK_SIZE                 1024
@@ -119,10 +119,10 @@ extern "C" {
 
 #define SYS_FS_MEDIA_TYPE_IDX0 				SYS_FS_MEDIA_TYPE_SD_CARD
 #define SYS_FS_TYPE_IDX0 					FAT
-
+					
 #define SYS_FS_MEDIA_IDX0_MOUNT_NAME_VOLUME_IDX0 			"/mnt/sd"
 #define SYS_FS_MEDIA_IDX0_DEVICE_NAME_VOLUME_IDX0			"/dev/mmcblka1"
-
+								
 
 
 
@@ -132,12 +132,6 @@ extern "C" {
 // *****************************************************************************
 // *****************************************************************************
 /* SDSPI Driver Instance 0 Configuration Options */
-
-#define ETHERNET_SPI_BITRATE    20000000
-#define SDCARD_SPI_BITRATE      10000000
-#define WIFI_SPI_BITRATE        10000000
-#define SD_ENABLED
-    
 #define DRV_SDSPI_INDEX_0                       0
 #define DRV_SDSPI_CLIENTS_NUMBER_IDX0           1
 #define DRV_SDSPI_QUEUE_SIZE_IDX0               4
@@ -167,7 +161,7 @@ extern "C" {
 #define DRV_ENC28J60_MAC_TX_DESCRIPTORS_IDX0		2
 #define DRV_ENC28J60_MAC_RX_DESCRIPTORS_IDX0		2
 #define DRV_ENC28J60_MAX_RX_BUFFER_IDX0		1536
-#define DRV_ENC28J60_RX_BUFFER_SIZE_IDX0		16384
+#define DRV_ENC28J60_RX_BUFFER_SIZE_IDX0		4096
 #define DRV_ENC28J60_MAX_FRAME_SIZE_IDX0		1536
 #define DRV_ENC28J60_SPI_CS_IDX0		SYS_PORT_PIN_RA4
 
@@ -192,7 +186,7 @@ extern "C" {
 /*** DNS Client Configuration ***/
 #define TCPIP_STACK_USE_DNS
 #define TCPIP_DNS_CLIENT_SERVER_TMO					5
-#define TCPIP_DNS_CLIENT_TASK_PROCESS_RATE			200
+#define TCPIP_DNS_CLIENT_TASK_PROCESS_RATE			1
 #define TCPIP_DNS_CLIENT_CACHE_ENTRIES				5
 #define TCPIP_DNS_CLIENT_CACHE_ENTRY_TMO			0
 #define TCPIP_DNS_CLIENT_CACHE_PER_IPV4_ADDRESS		5
@@ -235,8 +229,8 @@ extern "C" {
 
 /*** TCP Configuration ***/
 #define TCPIP_TCP_MAX_SEG_SIZE_TX		        	1460
-#define TCPIP_TCP_SOCKET_DEFAULT_TX_SIZE			512
-#define TCPIP_TCP_SOCKET_DEFAULT_RX_SIZE			512
+#define TCPIP_TCP_SOCKET_DEFAULT_TX_SIZE			128
+#define TCPIP_TCP_SOCKET_DEFAULT_RX_SIZE			128
 #define TCPIP_TCP_DYNAMIC_OPTIONS             			true
 #define TCPIP_TCP_START_TIMEOUT_VAL		        	1000
 #define TCPIP_TCP_DELAYED_ACK_TIMEOUT		    		100
@@ -248,8 +242,8 @@ extern "C" {
 #define TCPIP_TCP_MAX_SYN_RETRIES		        	3
 #define TCPIP_TCP_AUTO_TRANSMIT_TIMEOUT_VAL			40
 #define TCPIP_TCP_WINDOW_UPDATE_TIMEOUT_VAL			200
-#define TCPIP_TCP_MAX_SOCKETS		                20
-#define TCPIP_TCP_TASK_TICK_RATE		        	10
+#define TCPIP_TCP_MAX_SOCKETS		                15
+#define TCPIP_TCP_TASK_TICK_RATE		        	1
 #define TCPIP_TCP_MSL_TIMEOUT		        	    0
 #define TCPIP_TCP_QUIET_TIME		        	    0
 #define TCPIP_TCP_COMMANDS   false
@@ -351,7 +345,7 @@ extern "C" {
 
 
 /*** IPv4 Configuration ***/
-#define TCPIP_IPV4_ARP_SLOTS                        10
+#define TCPIP_IPV4_ARP_SLOTS                        5
 #define TCPIP_IPV4_EXTERN_PACKET_PROCESS   false
 
 #define TCPIP_IPV4_COMMANDS false
@@ -442,7 +436,7 @@ extern "C" {
 #define TCPIP_FTP_MAX_CONNECTIONS               1
 #define TCPIP_FTP_DATA_SKT_TX_BUFF_SIZE         0
 #define TCPIP_FTP_DATA_SKT_RX_BUFF_SIZE         0
-#define TCPIP_FTPS_TASK_TICK_RATE               33
+#define TCPIP_FTPS_TASK_TICK_RATE               1
 #define TCPIP_FTP_TIMEOUT                       180
 
 #define TCPIP_FTPS_COMMAND_LISTEN_PORT          21

@@ -65,7 +65,7 @@ static void lDRV_SDSPI_0_Tasks(  void *pvParameters  )
     while(true)
     {
         DRV_SDSPI_Tasks(sysObj.drvSDSPI0);
-        vTaskDelay(10U / portTICK_PERIOD_MS);
+        vTaskDelay(5U / portTICK_PERIOD_MS);
     }
 }
 
@@ -120,7 +120,7 @@ static void lSYS_FS_Tasks(  void *pvParameters  )
     while(true)
     {
         SYS_FS_Tasks();
-        vTaskDelay(10U / portTICK_PERIOD_MS);
+        vTaskDelay(5U / portTICK_PERIOD_MS);
     }
 }
 
